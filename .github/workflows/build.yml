@@ -30,3 +30,23 @@ jobs:
       - name: Only Pytest
         if: matrix.python-version != '3.10'
         run: make pytest
+
+  # fork 的支持底线是 Python 3.7（消费方还在 3.7 上跑）。
+  # Pipfile.lock 的开发工具链（black 等）在 3.7 上装不上，这个 job 只装最小测试依赖。
+  # 3.7 只有 ubuntu-22.04 镜像还提供二进制，故不跟随 ubuntu-latest。
+  python37:
+    name: Unit test (Python 3.7)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up python 3.7
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.7'
+      - name: Install requirements
+        run: |
+          python -m pip install -U pip
+          python -m pip install pytest pytest-cov
+      - name: Pytest
+        run: python -m pytest tests
