@@ -19,9 +19,12 @@ setup(
     license_files=[],
     packages=["chinese_calendar"],
     install_requires=[],
+    # fork 底线：消费方（lpc-stock 等）还跑在 Python 3.7 上，不能跟上游 1.12 一样抬到 3.10
+    python_requires=">=3.7",
     classifiers=[
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.7",
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",

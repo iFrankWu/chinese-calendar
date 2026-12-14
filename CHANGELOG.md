@@ -1,4 +1,12 @@
-## Latest Version 1.11.0
+## Latest Version 1.12.0
+> on 2026-12-01
+
+* **FEAT**: 支持 2027年 的节假日（数据同步自上游 1.12.1）
+  - 依据国办发明电〔2026〕10号通知，见 `https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm`
+* **NOTE**: 本 fork 的支持底线仍是 Python 3.7（消费方还在 3.7 上跑），不跟进上游 1.12 的打包变更（要求 Python>=3.10、pipenv→uv）与 `get_holiday_detail` 的 `in_english` 新参数
+* **NOTE**: 保留 fork 手工补丁：2024-02-09 A股休市，按节假日处理（上游按工作日处理）
+
+## Version 1.11.0
 > on 2025-11-04
 
 * **FEAT**: 支持 2026年 的节假日
